@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status</title>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<h1 id="s">Loading…</h1>
+<p id="d"></p>
+<script>
+fetch("https://raw.githubusercontent.com/OWNER/status-page/data/status.json?t=" + Date.now())
+  .then(r => r.json())
+  .then(j => {
+    s.textContent = j.isUp ? "🟢 Operational" : "🔴 Down";
+    d.textContent = `${j.url} | Uptime: ${j.uptime}% | Last update: ${new Date(j.checkedAt).toLocaleString()}`;
+  })
+  .catch(() => s.textContent = "Status unavailable");
+</script>
